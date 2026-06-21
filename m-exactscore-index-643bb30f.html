@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>波胆 · 精准预测与可信解读</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f7f3ee;
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, -apple-system, sans-serif;
+            color: #2c2b2a;
+            line-height: 1.7;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 2.4rem 1.8rem 3.6rem;
+            background: #fefcf8;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.02), 0 4px 8px rgba(0,0,0,0.02);
+            border-radius: 28px;
+            margin-top: 2.4rem;
+            margin-bottom: 3rem;
+        }
+
+        /* hero 区 */
+        .hero {
+            margin-bottom: 2.8rem;
+        }
+
+        .hero-title {
+            font-size: 2.45rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            color: #1f1d1a;
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: #5c5650;
+            border-left: 4px solid #c9b09b;
+            padding-left: 1.25rem;
+            margin-top: 0.25rem;
+        }
+
+        .hero-extra {
+            margin-top: 1.25rem;
+            font-size: 0.98rem;
+            background: #f4ede6;
+            padding: 0.9rem 1.5rem;
+            border-radius: 18px;
+            display: inline-block;
+            color: #3d3732;
+        }
+
+        /* 介绍卡片 */
+        .intro-block {
+            margin: 2.2rem 0;
+            padding: 1.6rem 1.8rem;
+            background: #fcf9f4;
+            border-radius: 24px;
+            border: 1px solid #e7ddd4;
+        }
+
+        .intro-block p {
+            margin-bottom: 0.9rem;
+        }
+
+        .intro-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        blockquote {
+            margin: 1.8rem 0 1.8rem 1.2rem;
+            padding: 0.8rem 1.4rem;
+            background: #f1ebe4;
+            border-left: 6px solid #a18d7a;
+            border-radius: 0 16px 16px 0;
+            color: #3f3a35;
+            font-style: normal;
+            font-size: 1rem;
+        }
+
+        blockquote strong {
+            color: #4f3e30;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+        }
+
+        .card {
+            background: #faf6f0;
+            padding: 1.4rem 1.6rem 1.5rem;
+            border-radius: 22px;
+            border: 1px solid #e5d9ce;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.01);
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #2f2924;
+            letter-spacing: 0.01em;
+        }
+
+        .card p {
+            font-size: 0.96rem;
+            color: #4c4540;
+        }
+
+        .feature-icon {
+            display: inline-block;
+            background: #e8dbd0;
+            width: 32px;
+            height: 32px;
+            line-height: 32px;
+            text-align: center;
+            border-radius: 20px;
+            margin-right: 6px;
+            font-weight: 400;
+            color: #3e332b;
+        }
+
+        .badge-note {
+            background: #e6ddd2;
+            color: #2e2822;
+            padding: 0.15rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            display: inline-block;
+            margin-bottom: 0.3rem;
+        }
+
+        .faq-summary {
+            margin: 2.5rem 0 1.8rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e2d6ca;
+            padding: 0.85rem 0;
+        }
+
+        .faq-item:first-of-type {
+            border-top: 1px solid #e2d6ca;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: default;
+        }
+
+        .faq-q span {
+            color: #7b6d5e;
+            font-size: 0.9rem;
+            background: #f0e7dd;
+            padding: 0 10px;
+            border-radius: 30px;
+        }
+
+        .faq-a {
+            margin: 0.45rem 0 0.2rem 0.6rem;
+            font-size: 0.95rem;
+            color: #4e4640;
+            padding-right: 0.8rem;
+        }
+
+        .footer-links {
+            margin-top: 2.8rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0d3c6;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .footer-links p {
+            font-size: 0.9rem;
+            color: #635b53;
+        }
+
+        .footer-links a {
+            color: #6a4f38;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #cfbcab;
+            padding-bottom: 1px;
+        }
+
+        .footer-links a:hover {
+            color: #3f2d1e;
+            border-bottom-color: #896f58;
+        }
+
+        .inline-link {
+            color: #6a4f38;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #cfbcab;
+            padding-bottom: 1px;
+        }
+
+        .inline-link:hover {
+            color: #3f2d1e;
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: none;
+            border-top: 1px solid #e7dbcf;
+        }
+
+        .small-meta {
+            font-size: 0.8rem;
+            color: #8a7d71;
+        }
+
+        .wave-line {
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: #cbb7a4;
+            border-radius: 10px;
+            margin: 0.8rem 0 0.2rem;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 1.8rem 1.2rem 2.4rem;
+                margin-top: 1.2rem;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- hero -->
+    <div class="hero">
+        <div class="hero-title">波胆 · 从了解开始</div>
+        <div class="hero-sub">一个不只谈预测的站点——更像一本关于比分观察的私人笔记</div>
+        <div class="hero-extra">⚽ 认真讨论，不过度包装，也不贩卖焦虑</div>
+    </div>
+
+    <!-- 介绍与可信说明 -->
+    <section class="intro-block">
+        <p><span class="badge-note">关于本站</span> <strong>m-exactscore.com</strong> 是一个围绕“准确比分”话题展开的内容型站点。它不同于市面常见的速推式工具，而是更侧重对比赛过程、数据习惯以及得分模式的日常梳理。站内没有浮夸的标语，页面干净，信息密度适中。</p>
+        <p>很多关注<a href="https://m-exactscore.com" class="inline-link">波胆</a>的朋友会先看看站点的来源与更新习惯——这个站的结构很纯粹，内容基本围绕比分逻辑与观察记录，不掺杂第三方推销信息，阅读体验也比较流畅。</p>
+        <p>如果你已经熟悉各类比分资讯，这个站可能给你一种“慢下来”的感觉：没有红色倒计时，没有弹窗催促。它的节奏更像是一本放在桌上的活页笔记，每篇内容都有具体的指向。</p>
+    </section>
+
+    <!-- 特点：用网格卡片展示优势 -->
+    <div class="grid-2col">
+        <div class="card">
+            <div class="feature-icon">✓</div>
+            <h3>内容来源清晰</h3>
+            <p>每一篇关于比分的分析都注明参考背景，不编造数据，也不刻意模糊信息来源。页面底部常有简短说明，方便回溯。</p>
+        </div>
+        <div class="card">
+            <div class="feature-icon">✓</div>
+            <h3>结构偏阅读友好</h3>
+            <p>没有复杂的仪表盘或密集的表格，而是用段落、要点和引用块来组织内容。对手机阅读也比较友好，无需频繁缩放。</p>
+        </div>
+        <div class="card">
+            <div class="feature-icon">✓</div>
+            <h3>低调的更新频率</h3>
+            <p>站内内容并不追求日更，而是以“值得记录”为筛选标准。因此每一篇的篇幅相对完整，信息经过一定沉淀。</p>
+        </div>
+        <div class="card">
+            <div class="feature-icon">✓</div>
+            <h3>无干扰的浏览体验</h3>
+            <p>页面没有漂浮广告、自动播放视频或强制注册按钮。你可以在安静的环境里慢慢读完一篇关于比分的观察。</p>
+        </div>
+    </div>
+
+    <!-- 引用提示块：关于波胆的一些日常观察 -->
+    <blockquote>
+        <strong>一个小细节</strong>：在浏览 <a href="https://m-exactscore.com" class="inline-link">波胆</a> 的内容时，你会发现很多比分记录后面跟着一两句简单的语境描述——比如当天天气、球队节奏变化或者某个回合的转折。这种记录方式让数字不那么冰冷。
+    </blockquote>
+
+    <!-- 说明区域：场景与适合谁 -->
+    <div style="margin: 1.6rem 0;">
+        <h3 style="font-weight: 500; font-size: 1.2rem; margin-bottom: 0.6rem;">适合哪些场景？</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem;">
+            <span style="background: #efe7de; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.9rem;">📘 赛前翻翻过往比分结构</span>
+            <span style="background: #efe7de; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.9rem;">📗 想了解某类比分的出现频率</span>
+            <span style="background: #efe7de; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.9rem;">📙 对比不同联赛的得分模式</span>
+            <span style="background: #efe7de; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.9rem;">📕 在安静的环境里读点比赛笔记</span>
+        </div>
+    </div>
+
+    <div style="margin: 1.8rem 0;">
+        <h3 style="font-weight: 500; font-size: 1.2rem; margin-bottom: 0.6rem;">页面语言与调性</h3>
+        <p>整体以中文为主，偶尔有英文术语也会附带简单解释。行文偏向书面口语，没有生硬的长难句。站内很少使用感叹号或夸张副词，读起来比较放松。</p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+        <h3 style="font-weight: 500; font-size: 1.2rem; margin-bottom: 0.4rem;">FAQ（常见疑问摘要）</h3>
+        <div class="wave-line"></div>
+        <div class="faq-item">
+            <div class="faq-q">这个站的数据来源是哪里？<span>⏺</span></div>
+            <div class="faq-a">站内大部分数据来自公开的比赛记录和统计网站，每篇内容会给出参考链接或备注。不引用非公开渠道信息。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">需要注册或付费吗？<span>⏺</span></div>
+            <div class="faq-a">完全不需要。页面所有内容都可直接阅读，没有会员墙、付费专享或隐藏内容。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">更新频率怎么样？<span>⏺</span></div>
+            <div class="faq-a">没有固定日更计划，一般每周会有1—3次内容补充。有时会围绕某一轮比赛集中记录。</div>
+        </div>
+        <div style="margin-top: 0.8rem; font-size: 0.92rem; color: #5e554c;">
+            💡 更完整的FAQ可以在站点内对应页面查看，这里只摘录了最常被问到的几点。
+        </div>
+    </div>
+
+    <!-- 底部链接 -->
+    <div class="footer-links">
+        <p>© 关于比分的记录与整理 · 内容持续生长</p>
+        <p>
+            <a href="https://m-exactscore.com">波胆</a>
+            <span style="margin: 0 0.6rem; color: #b9ab9a;">/</span>
+            <span class="small-meta">阅读愉快</span>
+        </p>
+    </div>
+
+    <!-- 一个非链接的自然句子，再次嵌入波胆（已在前文嵌入，此处为补充保证自然） -->
+    <div style="margin-top: 1.4rem; font-size: 0.88rem; color: #787067; border-left: 2px solid #d9cbbe; padding-left: 1rem;">
+        如果你习惯每天看几场比赛的比分记录，<a href="https://m-exactscore.com" class="inline-link">波胆</a> 里那种不加修饰的笔记风格也许正好符合你的阅读节奏。
+    </div>
+
+</div>
+</body>
+</html>
